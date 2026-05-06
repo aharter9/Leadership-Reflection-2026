@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership Trainee Reflection Worksheet — Harter PT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00569c; /* Harter PT Blue */
+            --primary-light: #e6f0fa;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --bg-page: #f3f4f6;
+            --bg-card: #ffffff;
+            --border: #d1d5db;
+            --focus: #3b82f6;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 3rem 4rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* Header */
+        .header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .input-group input {
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 0.25rem 0;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 200px;
+        }
+
+        .input-group input:focus {
+            border-bottom-color: var(--focus);
+        }
+
+        /* Sections & Books */
+        .book-section {
+            margin-bottom: 3rem;
+        }
+
+        .book-title {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 0.75rem 1.25rem;
+            border-left: 4px solid var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+        }
+
+        .q-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .q-title span.num {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .q-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        ul.q-list {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Form Controls */
+        textarea, select, input[type="text"] {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.75rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #f9fafb;
+        }
+
+        textarea:focus, select:focus, input[type="text"]:focus {
+            border-color: var(--focus);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea {
+            min-height: 80px;
+            margin-bottom: 1rem;
+        }
+
+        /* Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .member-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 6px;
+        }
+
+        .member-card label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Print Controls */
+        .controls {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: inherit;
+        }
+
+        .btn:hover { background-color: #00407a; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; margin: 0; }
+            .controls { display: none; }
+            textarea { resize: none; overflow: hidden; background: white; border: 1px solid #ddd; }
+            input, select { background: white; border: 1px solid #ddd; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="controls">
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <p>Harter Physical Therapy</p>
+            <h1>Leadership Trainee Reflection</h1>
+        </div>
+        <div class="meta-info">
+            <div class="input-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+            </div>
+            <div class="input-group">
+                <label for="date">Date</label>
+                <input type="date" id="date">
+            </div>
+        </div>
+    </div>
+
+    <div class="book-section">
+        <div class="book-title">Book 1: The 5 Levels of Leadership (John Maxwell)</div>
+
+        <div class="question-block">
+            <div class="q-title"><span class="num">1.</span> Self-Assessment & Aspiration</div>
+            <textarea placeholder="Based on the book's definitions, what level of leader are you today?"></textarea>
+            <textarea placeholder="What makes you identify this as your leadership level?"></textarea>
+            <textarea placeholder="What level do you aspire to reach in the next 12 months?"></textarea>
+        </div>
+
+        <div class="question-block">
+            <div class="q-title"><span class="num">2.</span> Individual Relationship Mapping</div>
+            <div class="q-desc">Think of your current team. Leadership levels are often different for each person. List your team members below and identify which level you currently hold with them specifically.</div>
+            
+            <div class="member-grid">
+                <div class="member-card">
+                    <label>Member A</label>
+                    <input type="text" placeholder="Name / Role" style="margin-bottom: 8px;">
+                    <select>
+                        <option value="">Select Level...</option>
+                        <option>Level 1: Position</option>
+                        <option>Level 2: Permission</option>
+                        <option>Level 3: Production</option>
+                        <option>Level 4: People Development</option>
+                        <option>Level 5: Pinnacle</option>
+                    </select>
+                </div>
+                <div class="member-card">
+                    <label>Member B</label>
+                    <input type="text" placeholder="Name / Role" style="margin-bottom: 8px;">
+                    <select>
+                        <option value="">Select Level...</option>
+                        <option>Level 1: Position</option>
+                        <option>Level 2: Permission</option>
+                        <option>Level 3: Production</option>
+                        <option>Level 4: People Development</option>
+                        <option>Level 5: Pinnacle</option>
+                    </select>
+                </div>
+                <div class="member-card">
+                    <label>Member C</label>
+                    <input type="text" placeholder="Name / Role" style="margin-bottom: 8px;">
+                    <select>
+                        <option value="">Select Level...</option>
+                        <option>Level 1: Position</option>
+                        <option>Level 2: Permission</option>
+                        <option>Level 3: Production</option>
+                        <option>Level 4: People Development</option>
+                        <option>Level 5: Pinnacle</option>
+                    </select>
+                </div>
+                <div class="member-card">
+                    <label>Member D</label>
+                    <input type="text" placeholder="Name / Role" style="margin-bottom: 8px;">
+                    <select>
+                        <option value="">Select Level...</option>
+                        <option>Level 1: Position</option>
+                        <option>Level 2: Permission</option>
+                        <option>Level 3: Production</option>
+                        <option>Level 4: People Development</option>
+                        <option>Level 5: Pinnacle</option>
+                    </select>
+                </div>
+                <div class="member-card">
+                    <label>Member E</label>
+                    <input type="text" placeholder="Name / Role" style="margin-bottom: 8px;">
+                    <select>
+                        <option value="">Select Level...</option>
+                        <option>Level 1: Position</option>
+                        <option>Level 2: Permission</option>
+                        <option>Level 3: Production</option>
+                        <option>Level 4: People Development</option>
+                        <option>Level 5: Pinnacle</option>
+                    </select>
+                </div>
+                <div class="member-card">
+                    <label>Member F</label>
+                    <input type="text" placeholder="Name / Role" style="margin-bottom: 8px;">
+                    <select>
+                        <option value="">Select Level...</option>
+                        <option>Level 1: Position</option>
+                        <option>Level 2: Permission</option>
+                        <option>Level 3: Production</option>
+                        <option>Level 4: People Development</option>
+                        <option>Level 5: Pinnacle</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="q-title"><span class="num">3.</span> Growth & Action Plan</div>
+            <div class="q-desc">How can you elevate your leadership level for each person listed above? <strong>Requirement:</strong> For each person, name one specific, measurable action you can implement in order to advance your level of leadership.</div>
+            <textarea placeholder="Action Plan for Member A..." style="min-height: 50px;"></textarea>
+            <textarea placeholder="Action Plan for Member B..." style="min-height: 50px;"></textarea>
+            <textarea placeholder="Action Plan for Member C..." style="min-height: 50px;"></textarea>
+            <textarea placeholder="Action Plan for Member D..." style="min-height: 50px;"></textarea>
+            <textarea placeholder="Action Plan for Member E..." style="min-height: 50px;"></textarea>
+            <textarea placeholder="Action Plan for Member F..." style="min-height: 50px;"></textarea>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="book-section">
+        <div class="book-title">Book 2: The Five Dysfunctions of a Team (Patrick Lencioni)</div>
+
+        <div class="question-block">
+            <div class="q-title"><span class="num">1.</span> Analyzing Past Success</div>
+            <div class="q-desc">Recall a team you truly enjoyed being a part of (sports, school, or previous jobs).</div>
+            <textarea placeholder="What did you like most about the team?"></textarea>
+            <textarea placeholder="What positive qualities were present in this team?"></textarea>
+            <textarea placeholder="Which of the '5 Dysfunctions' were present?"></textarea>
+        </div>
+
+        <div class="question-block">
+            <div class="q-title"><span class="num">2.</span> Current Team Evaluation (Harter PT)</div>
+            <div class="q-desc">Focus on the teams you are on and specific projects you are currently involved in here at Harter PT.</div>
+            <div class="grid-2">
+                <div>
+                    <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:0.5rem; color:var(--text-dark);">The Wins: What does this team do well?</label>
+                    <textarea placeholder="List the wins here..." style="min-height: 120px;"></textarea>
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:0.5rem; color:var(--text-dark);">The Dysfunctions: Which do you see most often?</label>
+                    <textarea placeholder="(Absence of Trust, Fear of Conflict, Lack of Commitment, Avoidance of Accountability, or Inattention to Results)" style="min-height: 120px;"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="q-title"><span class="num">3.</span> Personal Ownership</div>
+            <div class="q-desc">Leadership is about influence, not just observation.</div>
+            <textarea placeholder="What is one small step you can take to help the team overcome the dysfunction you identified above?"></textarea>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
